@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Event Handling Example</title></head>
+<body>
+    <button onclick="changeColor()">Click to Change Background Color</button>
+    <div id="hoverBox" style="width:200px; height:100px; border:1px solid black; margin-top:20px;">
+        Hover over this box
+    </div>
+    <p id="hoverMsg" style="display:none;">Mouse is over the box!</p>
+    <script>
+        function changeColor() {
+            document.body.style.backgroundColor = "lightgreen";
+        }
+        const box = document.getElementById("hoverBox");
+        const msg = document.getElementById("hoverMsg");
+        box.addEventListener("mouseover", function() {
+            msg.style.display = "block";
+        });
+        box.addEventListener("mouseout", function() {
+            msg.style.display = "none";
+        });
+    </script>
+</body>
+</html>

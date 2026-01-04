@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>Simple Validation Form</title></head>
+<body>
+    <form id="myForm">
+        Full Name: <input type="text" id="fullName"> <span id="nameError" style="color:red;"></span><br>
+        Email: <input type="text" id="email"> <span id="emailError" style="color:red;"></span><br>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="successMessage" style="color:green;"></p>
+    <script>
+        const form = document.getElementById('myForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const successMessage = document.getElementById('successMessage');
+            nameError.textContent = '';
+            emailError.textContent = '';
+            successMessage.textContent = '';
+
+            if (fullName === '') {
+                nameError.textContent = 'Full Name is required.';
+                valid = false;
+            }
+            const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+            if (!emailPattern.test(email)) {
+                emailError.textContent = 'Please enter a valid email.';
+                valid = false;
+            }
+            if (valid) {
+                successMessage.textContent = 'Form submitted successfully!';
+            }
+        });
+    </script>
+</body>
+</html>

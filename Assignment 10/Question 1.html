@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation Example</title>
+    <style>
+        span.error { color: red; }
+    </style>
+</head>
+<body>
+    <form id="registrationForm">
+        Full Name: <input type="text" id="fullName"><span id="fullNameErr" class="error"></span><br>
+        Email: <input type="text" id="email"><span id="emailErr" class="error"></span><br>
+        Password: <input type="password" id="password"><span id="passwordErr" class="error"></span><br>
+        Confirm Password: <input type="password" id="confirmPassword"><span id="confirmErr" class="error"></span><br>
+        Phone Number: <input type="text" id="phone"><span id="phoneErr" class="error"></span><br>
+        Date of Birth: <input type="date" id="dob"><span id="dobErr" class="error"></span><br>
+        Gender: 
+            <input type="radio" name="gender" value="Male">Male
+            <input type="radio" name="gender" value="Female">Female<span id="genderErr" class="error"></span><br>
+        Hobbies:
+            <input type="checkbox" name="hobby" value="Reading">Reading
+            <input type="checkbox" name="hobby" value="Sports">Sports<span id="hobbyErr" class="error"></span><br>
+        Country:
+            <select id="country">
+                <option value="">Select</option>
+                <option>USA</option>
+                <option>India</option>
+                <option>UK</option>
+            </select><span id="countryErr" class="error"></span><br>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+    </form>
+    <script>
+        const form = document.getElementById('registrationForm');
+        form.addEventListener('submit', function(event) {
+            let valid = true;
+
+            // Full Name validation
+            const name = document.getElementById('fullName').value;
+            const nameErr = document.getElementById('fullNameErr');
+            nameErr.textContent = '';
+            if (!/^[A-Za-z ]+$/.test(name) || name === "") {
+                nameErr.textContent = 'Full Name is required and should contain only letters and spaces.';
+                valid = false;
+            }
+
+            // Email validation
+            const email = document.getElementById('email').value;
+            const emailErr = document.getElementById('emailErr');
+            emailErr.textContent = '';
+            const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+            if (!emailPattern.test(email)) {
+                emailErr.textContent = 'Valid email is required.';
+                valid = false;
+            }
+
+            // Password validation
+            const password = document.getElementById('password').value;
+            const passwordErr = document.getElementById('passwordErr');
+            passwordErr.textContent = '';
+            if (password.length < 8 || 
+                !/[A-Z]/.test(password) || 
+                !/[a-z]/.test(password) || 
+                !/[0-9]/.test(password) || 
+                !/[^A-Za-z0-9]/.test(password)) {
+                passwordErr.textContent = 'Password must be at least 8 characters long and include uppercase, lowercase, number, and special character.';
+                valid = false;
+            }
+
+            // Confirm Password validation
+            const confirmPwd = document.getElementById('confirmPassword').value;
+            const confirmErr = document.getElementById('confirmErr');
+            confirmErr.textContent = '';
+            if (password !== confirmPwd) {
+                confirmErr.textContent = 'Passwords do not match.';
+                valid = false;
+            }
+
+            // Phone validation
+            const phone = document.getElementById('phone').value;
+            const phoneErr = document.getElementById('phoneErr');
+            phoneErr.textContent = '';
+            if (!/^[0-9]{10}$/.test(phone)) {
+                phoneErr.textContent = 'Phone number must be exactly 10 digits.';
+                valid = false;
+            }
+
+            // Date of Birth validation
+            const dob = document.getElementById('dob').value;
+            const dobErr = document.getElementById('dobErr');
+            dobErr.textContent = '';
+            if (dob) {
+                const dobDate = new Date(dob);
+                const ageDifMs = Date.now() - dobDate.getTime();
+                const ageDate = new Date(ageDifMs);
+                const age = Math.abs(ageDate.getUTCFullYear() - 1970);
+                if (age < 18) {
+                    dobErr.textContent = 'You must be at least 18 years old.';
+                    valid = false;
+                }
+            }
+
+            // Gender validation
+            const genderErr = document.getElementById('genderErr');
+            genderErr.textContent = '';
+            const genders = document.getElementsByName('gender');
+            if (![...genders].some(g => g.checked)) {
+                genderErr.textContent = 'Gender is required.';
+                valid = false;
+            }
+
+            // Hobbies validation
+            const hobbyErr = document.getElementById('hobbyErr');
+            hobbyErr.textContent = '';
+            const hobbies = document.getElementsByName('hobby');
+            if (![...hobbies].some(h => h.checked)) {
+                hobbyErr.textContent = 'Select at least one hobby.';
+                valid = false;
+            }
+
+            // Country validation
+            const country = document.getElementById('country').value;
+            const countryErr = document.getElementById('countryErr');
+            countryErr.textContent = '';
+            if (country === '') {
+                countryErr.textContent = 'Country is required.';
+                valid = false;
+            }
+
+            // Prevent submission if invalid
+            if (!valid) {
+                event.preventDefault();
+            } else {
+                alert('Form submitted successfully!');
+            }
+        });
+    </script>
+</body>
+</html>
